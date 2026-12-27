@@ -1,0 +1,45 @@
+/* Global base styles. Component styles live in their own components. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font: 400 15px/24px var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Visible focus ring on every control */
+:focus-visible {
+  outline: 3px solid var(--g7);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.mut {
+  color: var(--mut);
+}
+
+svg {
+  flex: none;
+}

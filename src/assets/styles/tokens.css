@@ -1,0 +1,53 @@
+/* Design tokens from cpsu-ccs-ui (assets/reference-ui.html). Pages use these, never raw values. */
+:root {
+  /* Colors */
+  --g9: #0f2a1c;
+  --g7: #166534;
+  --g6: #1e7a42;
+  --mint: #ecf7f0;
+  --bg: #f6faf7;
+  --w: #ffffff;
+  --line: #d5e4da;
+  --line-input: #a9bdb0;
+  --ink: #14231b;
+  --mut: #5b6761;
+  --error: #9b1c1c;
+
+  /* Status chips: background / text. Always shown with the status word. */
+  --chip-pass-bg: #e3f4e8;
+  --chip-pass-text: #14532d;
+  --chip-fail-bg: #fdecec;
+  --chip-fail-text: #9b1c1c;
+  --chip-review-bg: #fff4d6;
+  --chip-review-text: #7a5200;
+  --chip-na-bg: #eef1ef;
+  --chip-na-text: #44504a;
+  --chip-running-bg: #e8f0fb;
+  --chip-running-text: #1e4e8c;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-btn: 12px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Spacing (8px grid; 4px and 12px for tight gaps) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 40px;
+  --s8: 48px;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 72px;
+  --page-max-width: 1200px;
+  --auth-card-width: 480px;
+
+  /* Type */
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
