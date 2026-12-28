@@ -58,3 +58,13 @@ export async function fetchAdminTitles(params) {
 export async function reassignGroupAdviser(groupId, adviserId) {
   await apiClient.patch(`/admin/groups/${groupId}/adviser`, { adviser_id: adviserId })
 }
+
+export async function fetchBaselineControls(params) {
+  const response = await apiClient.get('/admin/baseline', { params })
+  return response.data
+}
+
+export async function updateBaselineControl(controlId, payload) {
+  const response = await apiClient.patch(`/admin/baseline/${controlId}`, payload)
+  return response.data
+}

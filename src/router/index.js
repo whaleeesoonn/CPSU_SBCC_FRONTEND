@@ -8,9 +8,13 @@ import ChangePasswordPage from '@/pages/auth/ChangePasswordPage.vue'
 import LoginPage from '@/pages/auth/LoginPage.vue'
 import FacultyDashboardPage from '@/pages/faculty/FacultyDashboardPage.vue'
 import FacultyTitleApprovalsPage from '@/pages/faculty/FacultyTitleApprovalsPage.vue'
+import AssessmentPage from '@/pages/student/AssessmentPage.vue'
+import AssessmentsPage from '@/pages/student/AssessmentsPage.vue'
+import ReadyToScanPage from '@/pages/student/ReadyToScanPage.vue'
 import SelectMemberPage from '@/pages/student/SelectMemberPage.vue'
 import StudentDashboardPage from '@/pages/student/StudentDashboardPage.vue'
 import TitleRegistrationPage from '@/pages/student/TitleRegistrationPage.vue'
+import VerificationPage from '@/pages/student/VerificationPage.vue'
 import { useAuthStore } from '@/stores/auth'
 import { ROLES } from '@/utils/roles'
 import { decideNavigation } from './guards'
@@ -71,6 +75,30 @@ const routes = [
         meta: { role: ROLES.STUDENT, title: 'Register System' },
       },
       {
+        path: 'student/verify',
+        name: 'student-verification',
+        component: VerificationPage,
+        meta: { role: ROLES.STUDENT, title: 'Ownership Verification' },
+      },
+      {
+        path: 'student/ready',
+        name: 'student-ready',
+        component: ReadyToScanPage,
+        meta: { role: ROLES.STUDENT, title: 'Ready to Scan' },
+      },
+      {
+        path: 'student/assessments',
+        name: 'student-assessments',
+        component: AssessmentsPage,
+        meta: { role: ROLES.STUDENT, title: 'Assessments' },
+      },
+      {
+        path: 'student/assessments/:id',
+        name: 'student-assessment',
+        component: AssessmentPage,
+        meta: { role: ROLES.STUDENT, title: 'Assessment Results' },
+      },
+      {
         path: 'faculty/dashboard',
         name: 'faculty-dashboard',
         component: FacultyDashboardPage,
@@ -105,6 +133,12 @@ const routes = [
         name: 'admin-titles',
         component: () => import('@/pages/admin/AdminTitlesPage.vue'),
         meta: { role: ROLES.ADMIN, title: 'Capstone Titles' },
+      },
+      {
+        path: 'admin/baseline',
+        name: 'admin-baseline',
+        component: () => import('@/pages/admin/AdminBaselinePage.vue'),
+        meta: { role: ROLES.ADMIN, title: 'Security Baseline' },
       },
     ],
   },

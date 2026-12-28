@@ -1,4 +1,12 @@
-import { BookCheck, BookOpen, GraduationCap, LayoutDashboard, Users } from '@lucide/vue'
+import {
+  BookCheck,
+  BookOpen,
+  ClipboardCheck,
+  GraduationCap,
+  LayoutDashboard,
+  ShieldCheck,
+  Users,
+} from '@lucide/vue'
 
 import { ROLES } from '@/utils/roles'
 
@@ -10,6 +18,8 @@ export const NAVIGATION_BY_ROLE = Object.freeze({
       items: [
         { label: 'Dashboard', to: 'student-dashboard', icon: LayoutDashboard },
         { label: 'Register System', to: 'student-register-title', icon: BookOpen },
+        { label: 'Verification', to: 'student-verification', icon: ShieldCheck },
+        { label: 'Assessments', to: 'student-assessments', icon: ClipboardCheck },
       ],
     },
   ],
@@ -30,6 +40,7 @@ export const NAVIGATION_BY_ROLE = Object.freeze({
         { label: 'Student Groups', to: 'admin-student-groups', icon: Users },
         { label: 'Faculty Accounts', to: 'admin-faculty', icon: GraduationCap },
         { label: 'Titles', to: 'admin-titles', icon: BookOpen },
+        { label: 'Baseline', to: 'admin-baseline', icon: ShieldCheck },
       ],
     },
   ],
