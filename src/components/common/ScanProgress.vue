@@ -6,7 +6,7 @@ import Button from '@/components/common/Button.vue'
 import Card from '@/components/common/Card.vue'
 import Chip from '@/components/common/Chip.vue'
 
-const STAGES = [
+const URL_STAGES = [
   { name: 'Queued', minProgress: 0 },
   { name: 'Checking verification', minProgress: 5 },
   { name: 'TLS and header checks', minProgress: 15 },
@@ -15,6 +15,26 @@ const STAGES = [
   { name: 'Calculating score', minProgress: 95 },
   { name: 'Completed', minProgress: 100 },
 ]
+
+const ZIP_STAGES = [
+  { name: 'Queued', minProgress: 0 },
+  { name: 'Checking workspace', minProgress: 5 },
+  { name: 'Running Gitleaks', minProgress: 15 },
+  { name: 'Checking lockfiles', minProgress: 30 },
+  { name: 'Running OSV-Scanner', minProgress: 45 },
+  { name: 'Running Semgrep', minProgress: 65 },
+  { name: 'Mapping results to the baseline', minProgress: 85 },
+  { name: 'Calculating score', minProgress: 95 },
+  { name: 'Completed', minProgress: 100 },
+]
+
+const ZIP_STAGE_NAMES = new Set([
+  'Checking workspace',
+  'Running Gitleaks',
+  'Checking lockfiles',
+  'Running OSV-Scanner',
+  'Running Semgrep',
+])
 
 const props = defineProps({
   progress: { type: Number, default: 0 },
@@ -33,10 +53,13 @@ let elapsedTimer = null
 
 const isActive = computed(() => props.status === 'queued' || props.status === 'running')
 const isError = computed(() => props.status === 'error')
+const isZipScan = computed(() => !props.targetUrl || ZIP_STAGE_NAMES.has(props.currentStage))
+const activeStageList = computed(() => (isZipScan.value ? ZIP_STAGES : URL_STAGES))
 
 const stageItems = computed(() => {
-  const currentIndex = STAGES.findIndex((s) => s.name === props.currentStage)
-  return STAGES.map((stage, index) => {
+  const list = activeStageList.value
+  const currentIndex = list.findIndex((s) => s.name === props.currentStage)
+  return list.map((stage, index) => {
     let state = 'waiting'
     if (props.status === 'completed') {
       state = 'done'
@@ -80,7 +103,7 @@ onUnmounted(() => {
 
 <template>
   <Card
-    :title="isError ? 'Scan Error' : 'URL scan progress'"
+    :title="isError ? 'Scan Error' : isZipScan ? 'ZIP code scan progress' : 'URL scan progress'"
     :icon="isError ? AlertTriangle : LoaderCircle"
   >
     <div class="progress-head">
@@ -99,7 +122,7 @@ onUnmounted(() => {
     <div
       class="bar-track"
       role="progressbar"
-      aria-label="URL scan progress"
+      :aria-label="isZipScan ? 'ZIP code scan progress' : 'URL scan progress'"
       aria-valuemin="0"
       aria-valuemax="100"
       :aria-valuenow="progress"

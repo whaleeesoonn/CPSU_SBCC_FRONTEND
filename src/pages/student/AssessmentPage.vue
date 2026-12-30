@@ -51,6 +51,10 @@ const {
   errorMessage: retryError,
   submit: runRetry,
 } = useSubmit(async () => {
+  if (!assessment.value?.targetUrl) {
+    await router.push({ name: 'student-assessments' })
+    return
+  }
   const next = await beginUrlAssessment()
   await router.replace({ name: 'student-assessment', params: { id: next.id } })
   assessment.value = next
@@ -96,8 +100,12 @@ onMounted(loadAssessment)
               <b>{{ assessment.coverage }}%</b>
             </div>
             <div>
-              <small>Target URL</small>
-              <span class="mono">{{ assessment.targetUrl }}</span>
+              <small>Target</small>
+              <span class="mono">{{ assessment.targetUrl || 'ZIP code analysis' }}</span>
+            </div>
+            <div v-if="assessment.skippedFolders?.length">
+              <small>Skipped folders (hashing &amp; Semgrep)</small>
+              <span class="mono">{{ assessment.skippedFolders.join(', ') }}</span>
             </div>
           </div>
           <p>
@@ -137,14 +145,14 @@ onMounted(loadAssessment)
 
         <Card title="Findings and evidence" :icon="ShieldAlert">
           <p v-if="assessment.findings.length === 0" class="mut">
-            No findings reported by URL checks.
+            No findings reported by this scan.
           </p>
           <ul v-else class="findings">
             <li v-for="f in assessment.findings" :key="f.id">
               <b
                 ><span class="mono">{{ f.controlId }}</span> ({{ f.tool }} / {{ f.ruleId }})</b
               >
-              <div class="mono mut">{{ f.location }}</div>
+              <div class="mono mut">{{ f.line ? `${f.location}:${f.line}` : f.location }}</div>
               <p>{{ f.evidence }}</p>
             </li>
           </ul>

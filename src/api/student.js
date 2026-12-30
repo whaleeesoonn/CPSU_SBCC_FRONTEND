@@ -40,6 +40,20 @@ export async function startUrlAssessment() {
   return response.data
 }
 
+export async function startZipAssessment(file, onProgress) {
+  const formData = new FormData()
+  formData.append('file', file)
+  const response = await apiClient.post('/student/assessments/zip', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    onUploadProgress(event) {
+      if (!onProgress || !event.total) return
+      const pct = Math.min(100, Math.round((event.loaded / event.total) * 100))
+      onProgress(pct)
+    },
+  })
+  return response.data
+}
+
 export async function fetchAssessments(params = {}) {
   const response = await apiClient.get('/student/assessments', { params })
   return response.data
